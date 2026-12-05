@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Babai ❤️</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #07152e;
+    --navy-light: #102747;
+    --gold: #e8c77b;
+    --gold-light: #ffe7ad;
+    --white: #fffaf0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #19365a55, transparent 40%),
+        radial-gradient(circle at 80% 80%, #a77a3030, transparent 40%);
+}
+
+.scene {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    position: relative;
+    z-index: 1;
+    padding: 50px 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.scene.active {
+    display: flex;
+    animation: sceneAppear 0.8s ease;
+}
+
+@keyframes sceneAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scene-content {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.small-label {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.gold-text {
+    color: var(--gold);
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 15px 0;
+}
+
+p {
+    color: #d8deeb;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.intro {
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+.main-btn {
+    border: 1px solid var(--gold);
+    color: var(--navy);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border-radius: 30px;
+    padding: 13px 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s ease;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #e8c77b55;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* STARS */
+
+.stars-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 55px auto 35px;
+}
+
+.star {
+    border: none;
+    background: transparent;
+    color: #7d8493;
+    font-size: 55px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-shadow: 0 0 10px transparent;
+}
+
+.star:hover,
+.star.discovered {
+    color: var(--gold);
+    transform: scale(1.25) rotate(12deg);
+    text-shadow: 0 0 25px #e8c77b;
+}
+
+/* POPUP */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.popup-overlay.show {
+    display: flex;
+}
+
+.popup-box {
+    background: #102747;
+    border: 1px solid var(--gold);
+    padding: 45px 30px;
+    border-radius: 20px;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+}
+
+.popup-close {
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.popup-star {
+    font-size: 45px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+/* MEMORY LANE */
+
+#scene3 {
+    padding: 55px 20px;
+}
+
+.memory-scene-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.memory-carousel-shell {
+    --slide-w: 270px;
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 45px 0;
+    touch-action: pan-y;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.memory-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    transition: transform 0.65s cubic-bezier(.22,.8,.25,1);
+    will-change: transform;
+}
+
+.memory-slide {
+    flex: 0 0 var(--slide-w);
+    padding: 0 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0.5;
+    transform: scale(0.86);
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.memory-slide.active {
+    opacity: 1;
+    transform: scale(1.1);
+    z-index: 2;
+}
+
+.memory-photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 2px solid #b99a5b;
+    background: #102747;
+    box-shadow: 0 8px 30px #0007;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+/* blurred copy of the photo fills any empty space */
+.memory-photo-frame .photo-bg {
+    position: absolute;
+    inset: -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 24px);
+    object-fit: cover;
+    filter: blur(14px) brightness(0.55);
+}
+
+/* the real photo is shown in full, never cropped */
+.memory-photo-frame .photo-main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.memory-slide.active .memory-photo-frame {
+    border-color: var(--gold-light);
+    box-shadow:
+        0 0 15px #e8c77b55,
+        0 15px 45px #0009;
+}
+
+.memory-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #0a1b35ef;
+    color: var(--gold);
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.memory-arrow:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.memory-arrow.prev {
+    left: -15px;
+}
+
+.memory-arrow.next {
+    right: -15px;
+}
+
+.memory-heading {
+    margin-top: 10px;
+}
+
+.memory-heading h1 {
+    font-size: clamp(38px, 6vw, 55px);
+}
+
+.memory-heading h1 span {
+    color: #e8a4aa;
+    font-family: sans-serif;
+    font-size: 30px;
+}
+
+.memory-heading p {
+    margin-top: 12px;
+}
+
+.memory-progress {
+    max-width: 280px;
+    margin: 20px auto;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.progress-line {
+    height: 3px;
+    background: #ffffff25;
+    margin-top: 9px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#memoryProgressFill {
+    height: 100%;
+    width: 10%;
+    background: var(--gold);
+    transition: width 0.4s;
+}
+
+.memory-footer {
+    color: var(--gold-light);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* IMAGE LIGHTBOX */
+
+.memory-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #020817f5;
+    align-items: center;
+    justify-content: center;
+    padding: 65px;
+}
+
+.memory-lightbox.show {
+    display: flex;
+}
+
+.memory-lightbox img {
+    max-width: min(88vw, 700px);
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    box-shadow: 0 0 40px #e8c77b35;
+}
+
+.lightbox-close {
+    position: absolute;
+    right: 30px;
+    top: 15px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    background: #102747;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+/* LETTER */
+
+.letter-card {
+    max-width: 650px;
+    margin: 35px auto 10px;
+    padding: 40px;
+    text-align: left;
+    border: 1px solid #c7a45d;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #122b4b, #091a32);
+    box-shadow: 0 15px 40px #0005;
+}
+
+.letter-card h2 {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.letter-card p {
+    margin-bottom: 17px;
+}
+
+.letter-ending {
+    color: var(--gold-light);
+}
+
+/* CAKE */
+
+.cake-area {
+    width: 250px;
+    height: 270px;
+    margin: 35px auto 10px;
+    position: relative;
+}
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 12px 12px 7px 7px;
+    background: linear-gradient(90deg, #8b3e45, #d77b75, #8b3e45);
+    box-shadow: 0 8px 15px #0005;
+}
+
+.cake-bottom {
+    bottom: 35px;
+    width: 220px;
+    height: 75px;
+}
+
+.cake-middle {
+    bottom: 100px;
+    width: 185px;
+    height: 65px;
+    background: linear-gradient(90deg, #e8c77b, #ffe7ad, #c79c4e);
+}
+
+.cake-top {
+    bottom: 155px;
+    width: 145px;
+    height: 50px;
+    background: linear-gradient(90deg, #8b3e45, #d77b75, #8b3e45);
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 15px;
+    border-radius: 50%;
+    background: #d8bd83;
+}
+
+.candles {
+    position: absolute;
+    bottom: 205px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 22px;
+    z-index: 3;
+}
+
+.candle-stick {
+    width: 9px;
+    height: 42px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(
+        45deg, #fff 0 5px, #d5a64d 5px 10px
+    );
+}
+
+.flame {
+    width: 13px;
+    height: 19px;
+    background: #ffb52e;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    margin: 0 auto 3px;
+    box-shadow: 0 0 18px #ffad33;
+    animation: flicker 0.5s infinite alternate;
+}
+
+.flame.out {
+    display: none;
+}
+
+@keyframes flicker {
+    from { transform: rotate(-45deg) scale(1); }
+    to { transform: rotate(-40deg) scale(1.15); }
+}
+
+/* FINALE */
+
+.final-wish {
+    color: var(--gold);
+    font-size: 28px;
+    margin-top: 30px;
+}
+
+.finale-content > p {
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+.heart-decoration {
+    font-size: 35px;
+    margin-top: 25px;
+}
+
+.firework {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+@keyframes sparkle {
+    to { transform: scale(1.2) rotate(12deg); }
+}
+
+/* EXTRAS */
+
+.popup-box {
+    text-align: center;
+}
+
+.popup-box p {
+    margin-bottom: 10px;
+}
+
+#sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.sparkle {
+    position: absolute;
+    bottom: -10px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow: 0 0 8px var(--gold);
+    opacity: 0;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0); opacity: 0; }
+    15%  { opacity: 0.7; }
+    100% { transform: translateY(-105vh); opacity: 0; }
+}
+
+.music-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 150;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: #0a1b35ef;
+    color: var(--gold);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sparkle, .firework, .flame { animation: none; }
+    .memory-track { transition: none; }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .scene {
+        padding: 35px 15px;
+    }
+
+    .small-label {
+        letter-spacing: 2px;
+        font-size: 9px;
+    }
+
+    .stars-container {
+        gap: 12px;
+    }
+
+    .star {
+        font-size: 42px;
+    }
+
+    #scene3 {
+        padding: 35px 12px;
+    }
+
+    .memory-carousel-shell {
+        --slide-w: min(70vw, 270px);
+    }
+
+    .memory-carousel-viewport {
+        padding: 35px 0;
+    }
+
+    .memory-slide {
+        padding: 0 8px;
+    }
+
+    .memory-slide.active {
+        transform: scale(1.06);
+    }
+
+    .memory-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .memory-arrow.prev {
+        left: 0;
+    }
+
+    .memory-arrow.next {
+        right: 0;
+    }
+
+    .memory-lightbox {
+        padding: 60px 40px;
+    }
+
+    .memory-lightbox img {
+        max-width: 90vw;
+    }
+
+    .lightbox-prev {
+        left: 5px;
+    }
+
+    .lightbox-next {
+        right: 5px;
+    }
+
+    .letter-card {
+        padding: 25px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div id="sparkles"></div>
+
+<!-- SCENE 1: WELCOME -->
+<section class="scene active" id="scene1">
+    <div class="scene-content">
+        <div class="small-label">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
+        <h1>Happy Birthday</h1>
+        <h2 class="gold-text">Suresh Babai ❤️</h2>
+        <p class="intro">
+            Today is all about celebrating you, your love,
+            your kindness and all the beautiful memories.
+        </p>
+        <button class="main-btn" onclick="showScene(2)">
+            Begin Your Surprise ✨
+        </button>
+    </div>
+</section>
+
+
+<!-- SCENE 2: TOUCH THE STARS -->
+<section class="scene" id="scene2">
+    <div class="scene-content">
+        <div class="small-label">A LITTLE MAGIC FOR YOU</div>
+        <h1>Touch the Stars ✨</h1>
+        <p>Touch each star and discover a little birthday wish.</p>
+
+        <div class="stars-container">
+            <button class="star" onclick="openWish(0)">★</button>
+            <button class="star" onclick="openWish(1)">★</button>
+            <button class="star" onclick="openWish(2)">★</button>
+            <button class="star" onclick="openWish(3)">★</button>
+            <button class="star" onclick="openWish(4)">★</button>
+        </div>
+
+        <p id="starProgress">0 / 5 stars discovered</p>
+
+        <button class="main-btn hidden" id="starContinue"
+                onclick="showScene(3)">
+            Continue ❤️
+        </button>
+    </div>
+</section>
+
+
+<!-- WISH POPUP -->
+<div class="popup-overlay" id="wishPopup">
+    <div class="popup-box">
+        <button class="popup-close" onclick="closeWish()">×</button>
+        <div class="popup-star">★</div>
+        <p id="wishText"></p>
+        <button class="main-btn" onclick="closeWish()">Lovely ❤️</button>
+    </div>
+</div>
+
+
+<!-- SCENE 3: MEMORY LANE -->
+<section class="scene" id="scene3">
+    <div class="memory-scene-content">
+
+        <div class="small-label">A JOURNEY THROUGH TIME</div>
+
+        <!-- PHOTO CAROUSEL -->
+        <div class="memory-carousel-shell">
+
+            <button class="memory-arrow prev"
+                    id="memoryPrev"
+                    aria-label="Previous photos">
+                &#10094;
+            </button>
+
+            <div class="memory-carousel-viewport" id="memoryViewport">
+                <div class="memory-track" id="memoryTrack"></div>
+            </div>
+
+            <button class="memory-arrow next"
+                    id="memoryNext"
+                    aria-label="Next photos">
+                &#10095;
+            </button>
+
+        </div>
+
+        <div class="memory-heading">
+            <h1>Memory Lane <span>❤️</span></h1>
+            <p>
+                Every picture holds a beautiful story.
+                Every moment is worth remembering.
+            </p>
+        </div>
+
+        <div class="memory-progress">
+            <span id="memoryCounter">1 / 10</span>
+            <div class="progress-line">
+                <div id="memoryProgressFill"></div>
+            </div>
+        </div>
+
+        <p class="memory-footer">
+            Made with love for Suresh Babai ❤️
+        </p>
+
+        <button class="main-btn" onclick="showScene(4)">
+            Continue ❤️
+        </button>
+
+    </div>
+</section>
+
+
+<!-- PHOTO LIGHTBOX -->
+<div class="memory-lightbox" id="memoryLightbox">
+    <button class="lightbox-close" id="lightboxClose"
+            aria-label="Close image">×</button>
+
+    <button class="lightbox-arrow lightbox-prev"
+            id="lightboxPrev" aria-label="Previous image">
+        &#10094;
+    </button>
+
+    <img src="" alt="Memory photograph" id="lightboxImage">
+
+    <button class="lightbox-arrow lightbox-next"
+            id="lightboxNext" aria-label="Next image">
+        &#10095;
+    </button>
+</div>
+
+
+<!-- SCENE 4: SECRET LETTER -->
+<section class="scene" id="scene4">
+    <div class="scene-content">
+        <div class="small-label">A MESSAGE FROM THE HEART</div>
+        <h1>A Little Letter 💌</h1>
+
+        <div class="letter-card">
+            <h2>Dear Babai,</h2>
+            <p>
+                Some people make life more beautiful simply by being
+                part of it. You are one of those special people.
+            </p>
+            <p>
+                In my opinion, you have never seen Dhakshith and
+                Thaswika in one way and us in another. To you, all of
+                us are your own children, and you love us exactly the
+                same. That kind of love is very rare, and I will always
+                be grateful for it.
+            </p>
+            <p>
+                In every step of my life, you have been the one to
+                guide me and help me, in everything, whenever I needed
+                you. Your guidance gave me courage, and your support
+                made me believe in myself.
+            </p>
+            <p>
+                Thank you for all the smiles, memories and happiness
+                you bring into our lives.
+            </p>
+            <p class="letter-ending">
+                With lots of love,<br>
+                Your Chaithra ❤️
+            </p>
+        </div>
+
+        <button class="main-btn" onclick="showScene(5)">
+            Next Surprise 🎂
+        </button>
+    </div>
+</section>
+
+
+<!-- SCENE 5: CAKE -->
+<section class="scene" id="scene5">
+    <div class="scene-content">
+        <div class="small-label">MAKE A WISH</div>
+        <h1>It's Cake Time! 🎂</h1>
+        <p>Make a wish and blow out the candles.</p>
+
+        <div class="cake-area">
+            <div class="candles">
+                <div class="candle">
+                    <div class="flame" id="flame1"></div>
+                    <div class="candle-stick"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame" id="flame2"></div>
+                    <div class="candle-stick"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame" id="flame3"></div>
+                    <div class="candle-stick"></div>
+                </div>
+            </div>
+
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-bottom"></div>
+            <div class="cake-plate"></div>
+        </div>
+
+        <button class="main-btn" id="blowButton" onclick="blowCandles()">
+            Blow the Candles 🌬️
+        </button>
+
+        <p id="cakeMessage"></p>
+
+        <button class="main-btn hidden" id="cakeContinue"
+                onclick="showScene(6)">
+            See Your Final Surprise ❤️
+        </button>
+    </div>
+</section>
+
+
+<!-- SCENE 6: GRAND FINALE -->
+<section class="scene" id="scene6">
+    <div class="scene-content finale-content">
+        <div class="firework">✨</div>
+        <div class="small-label">A DAY AS SPECIAL AS YOU</div>
+        <h1>Happy Birthday!</h1>
+        <h2 class="gold-text">Dear Suresh Babai ❤️</h2>
+
+        <p>
+            May your life always be filled with good health,
+            endless happiness, laughter and beautiful moments.
+        </p>
+
+        <h2 class="final-wish">You deserve all the happiness in the world!</h2>
+
+        <div class="heart-decoration">❤️ ✨ ❤️</div>
+
+        <button class="main-btn" onclick="restartJourney()">
+            Relive the Surprise ↻
+        </button>
+    </div>
+</section>
+
+<audio id="bgMusic" src="music/birthday.mp3" loop preload="none"></audio>
+<button class="music-btn" id="musicToggle" aria-label="Toggle music">🔇</button>
+
+<script>
+/* =====================================
+   GENERAL SCENE NAVIGATION
+===================================== */
+
+function showScene(sceneNumber) {
+    document.querySelectorAll(".scene").forEach(scene => {
+        scene.classList.remove("active");
+    });
+
+    const selectedScene = document.getElementById("scene" + sceneNumber);
+
+    if (selectedScene) {
+        selectedScene.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // The carousel can only be measured once its scene is visible
+    if (sceneNumber === 3) {
+        requestAnimationFrame(() => {
+            setMemoryTransition(false);
+            updateMemoryCarousel();
+            requestAnimationFrame(() => setMemoryTransition(true));
+        });
+        startMemoryAutoplay();
+    } else {
+        stopMemoryAutoplay();
+    }
+
+    if (sceneNumber === 6) {
+        createConfetti();
+    }
+}
+
+function restartJourney() {
+    discoveredStars.clear();
+    document.querySelectorAll(".star").forEach(star => {
+        star.classList.remove("discovered");
+    });
+
+    document.getElementById("starProgress").textContent =
+        "0 / 5 stars discovered";
+
+    document.getElementById("starContinue").classList.add("hidden");
+
+    document.querySelectorAll(".flame").forEach(flame => {
+        flame.classList.remove("out");
+    });
+
+    document.getElementById("cakeMessage").textContent = "";
+    document.getElementById("cakeContinue").classList.add("hidden");
+    document.getElementById("blowButton").classList.remove("hidden");
+
+    activeMemoryIndex = 0;
+    closeMemoryLightbox();
+    closeWish();
+
+    showScene(1);
+}
+
+
+/* =====================================
+   SCENE 2: TOUCH THE STARS
+===================================== */
+
+const wishes = [
+    "May your days always be filled with happiness and laughter. ❤️",
+    "May you enjoy good health, peace and endless blessings. ✨",
+    "Thank you for being such a wonderful and caring person. 💛",
+    "May every dream in your heart come true. 🌟",
+    "You are loved more than words can ever express. ❤️"
+];
+
+const discoveredStars = new Set();
+
+function openWish(index) {
+    if (discoveredStars.has(index)) return;
+
+    discoveredStars.add(index);
+
+    document.querySelectorAll(".star")[index]
+        .classList.add("discovered");
+
+    document.getElementById("wishText").textContent = wishes[index];
+
+    document.getElementById("wishPopup").classList.add("show");
+
+    document.getElementById("starProgress").textContent =
+        discoveredStars.size + " / 5 stars discovered";
+
+    if (discoveredStars.size === 5) {
+        document.getElementById("starContinue")
+            .classList.remove("hidden");
+    }
+}
+
+function closeWish() {
+    document.getElementById("wishPopup").classList.remove("show");
+}
+
+
+/* =====================================
+   SCENE 3: MEMORY LANE CAROUSEL
+===================================== */
+
+// Put your photos in the "photos" folder as photo1, photo2 ... photoN
+// Change PHOTO_COUNT if you add or remove photos.
+const PHOTO_COUNT = 10;
+const PHOTO_EXTENSIONS = ["jpeg", "jpg", "png", "webp", "JPG", "JPEG", "PNG"];
+
+const memoryPhotos = Array.from(
+    { length: PHOTO_COUNT },
+    (_, index) => `photos/photo${index + 1}.jpeg`
+);
+
+let activeMemoryIndex = 0;
+let lightboxMemoryIndex = 0;
+let memoryAutoplayTimer = null;
+
+const memoryTrack = document.getElementById("memoryTrack");
+const memoryViewport = document.getElementById("memoryViewport");
+
+// If photoN.jpeg is missing, quietly try .jpg, .png, .webp ...
+function loadWithFallback(img, index, onResolved) {
+    let tryIndex = 0;
+
+    img.onerror = function () {
+        tryIndex++;
+        if (tryIndex < PHOTO_EXTENSIONS.length) {
+            img.src = `photos/photo${index + 1}.${PHOTO_EXTENSIONS[tryIndex]}`;
+        } else {
+            img.onerror = null;
+            img.style.opacity = "0.15";
+            console.error("Image not found for photo", index + 1);
+        }
+    };
+
+    img.onload = function () {
+        memoryPhotos[index] = img.getAttribute("src");
+        if (onResolved) onResolved(img.getAttribute("src"));
+    };
+
+    img.src = memoryPhotos[index];
+}
+
+function createMemoryCarousel() {
+    memoryTrack.innerHTML = "";
+
+    memoryPhotos.forEach((photo, index) => {
+        const slide = document.createElement("div");
+        slide.className = "memory-slide";
+
+        const frame = document.createElement("div");
+        frame.className = "memory-photo-frame";
+
+        // Blurred copy fills the frame, full photo sits on top (no cropping)
+        const bg = document.createElement("img");
+        bg.className = "photo-bg";
+        bg.alt = "";
+        bg.setAttribute("aria-hidden", "true");
+
+        const image = document.createElement("img");
+        image.className = "photo-main";
+        image.alt = "Birthday memory " + (index + 1);
+        image.draggable = false;
+
+        loadWithFallback(image, index, src => { bg.src = src; });
+
+        frame.appendChild(bg);
+        frame.appendChild(image);
+        slide.appendChild(frame);
+        memoryTrack.appendChild(slide);
+
+        slide.addEventListener("click", () => {
+            if (index === activeMemoryIndex) {
+                openMemoryLightbox(index);
+            } else {
+                activeMemoryIndex = index;
+                updateMemoryCarousel();
+                restartMemoryAutoplay();
+            }
+        });
+    });
+
+    updateMemoryCarousel();
+}
+
+function setMemoryTransition(on) {
+    memoryTrack.style.transition = on ? "" : "none";
+}
+
+function updateMemoryCarousel() {
+    const slides = memoryTrack.querySelectorAll(".memory-slide");
+
+    if (!slides.length) return;
+
+    slides.forEach((slide, index) => {
+        slide.classList.toggle("active", index === activeMemoryIndex);
+    });
+
+    const activeSlide = slides[activeMemoryIndex];
+    const viewportWidth = memoryViewport.clientWidth;
+
+    // offsetLeft/offsetWidth ignore the scale() transform, so the
+    // active photo is always centred exactly (also first and last photo)
+    const slideCenter = activeSlide.offsetLeft + activeSlide.offsetWidth / 2;
+    const offset = slideCenter - viewportWidth / 2;
+
+    memoryTrack.style.transform = `translateX(${-offset}px)`;
+
+    document.getElementById("memoryCounter").textContent =
+        `${activeMemoryIndex + 1} / ${memoryPhotos.length}`;
+
+    document.getElementById("memoryProgressFill").style.width =
+        `${((activeMemoryIndex + 1) / memoryPhotos.length) * 100}%`;
+}
+
+function moveMemory(direction) {
+    activeMemoryIndex += direction;
+
+    if (activeMemoryIndex < 0) {
+        activeMemoryIndex = memoryPhotos.length - 1;
+    }
+
+    if (activeMemoryIndex >= memoryPhotos.length) {
+        activeMemoryIndex = 0;
+    }
+
+    updateMemoryCarousel();
+}
+
+/* Gentle autoplay (pauses when touched / hovered) */
+
+function startMemoryAutoplay() {
+    stopMemoryAutoplay();
+    memoryAutoplayTimer = setInterval(() => {
+        if (!memoryLightbox.classList.contains("show")) moveMemory(1);
+    }, 4500);
+}
+
+function stopMemoryAutoplay() {
+    clearInterval(memoryAutoplayTimer);
+    memoryAutoplayTimer = null;
+}
+
+function restartMemoryAutoplay() {
+    if (document.getElementById("scene3").classList.contains("active")) {
+        startMemoryAutoplay();
+    }
+}
+
+document.getElementById("memoryPrev").addEventListener("click", () => {
+    moveMemory(-1);
+    restartMemoryAutoplay();
+});
+
+document.getElementById("memoryNext").addEventListener("click", () => {
+    moveMemory(1);
+    restartMemoryAutoplay();
+});
+
+memoryViewport.addEventListener("mouseenter", stopMemoryAutoplay);
+memoryViewport.addEventListener("mouseleave", restartMemoryAutoplay);
+
+
+/* =====================================
+   TOUCH SWIPE SUPPORT
+===================================== */
+
+function addSwipe(element, onSwipe) {
+    let startX = 0;
+
+    element.addEventListener("touchstart", event => {
+        startX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    element.addEventListener("touchend", event => {
+        const difference = startX - event.changedTouches[0].screenX;
+
+        if (Math.abs(difference) > 45) {
+            onSwipe(difference > 0 ? 1 : -1);
+        }
+    }, { passive: true });
+}
+
+addSwipe(memoryViewport, direction => {
+    moveMemory(direction);
+    restartMemoryAutoplay();
+});
+
+
+/* =====================================
+   PHOTO LIGHTBOX
+===================================== */
+
+const memoryLightbox = document.getElementById("memoryLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+function openMemoryLightbox(index) {
+    lightboxMemoryIndex = index;
+    updateLightboxImage();
+    memoryLightbox.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function updateLightboxImage() {
+    lightboxImage.src = memoryPhotos[lightboxMemoryIndex];
+}
+
+function closeMemoryLightbox() {
+    memoryLightbox.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function moveLightbox(direction) {
+    lightboxMemoryIndex += direction;
+
+    if (lightboxMemoryIndex < 0) {
+        lightboxMemoryIndex = memoryPhotos.length - 1;
+    }
+
+    if (lightboxMemoryIndex >= memoryPhotos.length) {
+        lightboxMemoryIndex = 0;
+    }
+
+    // keep the carousel in sync with what was viewed
+    activeMemoryIndex = lightboxMemoryIndex;
+    updateMemoryCarousel();
+    updateLightboxImage();
+}
+
+document.getElementById("lightboxClose")
+    .addEventListener("click", closeMemoryLightbox);
+
+document.getElementById("lightboxPrev")
+    .addEventListener("click", () => moveLightbox(-1));
+
+document.getElementById("lightboxNext")
+    .addEventListener("click", () => moveLightbox(1));
+
+memoryLightbox.addEventListener("click", event => {
+    if (event.target === memoryLightbox) {
+        closeMemoryLightbox();
+    }
+});
+
+addSwipe(memoryLightbox, direction => moveLightbox(direction));
+
+
+/* =====================================
+   KEYBOARD NAVIGATION
+===================================== */
+
+document.addEventListener("keydown", event => {
+    if (memoryLightbox.classList.contains("show")) {
+        if (event.key === "Escape") closeMemoryLightbox();
+        if (event.key === "ArrowLeft") moveLightbox(-1);
+        if (event.key === "ArrowRight") moveLightbox(1);
+        return;
+    }
+
+    if (event.key === "Escape") closeWish();
+
+    if (document.getElementById("scene3").classList.contains("active")) {
+        if (event.key === "ArrowLeft") { moveMemory(-1); restartMemoryAutoplay(); }
+        if (event.key === "ArrowRight") { moveMemory(1); restartMemoryAutoplay(); }
+    }
+});
+
+
+/* =====================================
+   SCENE 5: BLOW THE CANDLES
+===================================== */
+
+function blowCandles() {
+    document.querySelectorAll(".flame").forEach(flame => {
+        flame.classList.add("out");
+    });
+
+    document.getElementById("cakeMessage").textContent =
+        "Your wish is on its way! May it come true. ❤️";
+
+    document.getElementById("blowButton").classList.add("hidden");
+
+    document.getElementById("cakeContinue").classList.remove("hidden");
+
+    createConfetti();
+}
+
+
+/* =====================================
+   CONFETTI EFFECT
+===================================== */
+
+function createConfetti() {
+    const symbols = ["✨", "💛", "🎉", "❤️", "⭐"];
+
+    for (let i = 0; i < 35; i++) {
+        const piece = document.createElement("div");
+
+        piece.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        piece.style.position = "fixed";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = "-30px";
+        piece.style.fontSize = (15 + Math.random() * 20) + "px";
+        piece.style.zIndex = "300";
+        piece.style.pointerEvents = "none";
+
+        document.body.appendChild(piece);
+
+        const duration = 2500 + Math.random() * 2500;
+
+        const animation = piece.animate([
+            { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+            {
+                transform:
+                    `translateY(${window.innerHeight + 80}px) rotate(600deg)`,
+                opacity: 0
+            }
+        ], {
+            duration: duration,
+            easing: "ease-in"
+        });
+
+        animation.onfinish = () => piece.remove();
+    }
+}
+
+
+/* =====================================
+   FLOATING GOLD SPARKLES (BACKGROUND)
+===================================== */
+
+function createSparkles() {
+    const layer = document.getElementById("sparkles");
+    if (!layer) return;
+
+    for (let i = 0; i < 22; i++) {
+        const dot = document.createElement("span");
+        dot.className = "sparkle";
+        dot.style.left = Math.random() * 100 + "%";
+        dot.style.width = dot.style.height = (2 + Math.random() * 4) + "px";
+        dot.style.animationDuration = (9 + Math.random() * 12) + "s";
+        dot.style.animationDelay = (-Math.random() * 20) + "s";
+        layer.appendChild(dot);
+    }
+}
+
+
+/* =====================================
+   OPTIONAL BIRTHDAY MUSIC
+   (add a file at music/birthday.mp3 — button hides itself if missing)
+===================================== */
+
+function setupMusic() {
+    const audio = document.getElementById("bgMusic");
+    const button = document.getElementById("musicToggle");
+    if (!audio || !button) return;
+
+    audio.addEventListener("error", () => button.classList.add("hidden"));
+    audio.volume = 0.5;
+
+    button.addEventListener("click", () => {
+        if (audio.paused) {
+            audio.play().then(() => {
+                button.textContent = "🔊";
+            }).catch(() => {});
+        } else {
+            audio.pause();
+            button.textContent = "🔇";
+        }
+    });
+}
+
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    createMemoryCarousel();
+    createSparkles();
+    setupMusic();
+
+    window.addEventListener("resize", updateMemoryCarousel);
+
+    showScene(1);
+});
+
+</script>
+</body>
+</html>
